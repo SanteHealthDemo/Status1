@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>Santé Health System – System Status</title>
+<style>
+  :root {
+    --navy: #2f4b66;
+    --blue: #4d7094;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --text: #1f2d3a;
+    --muted: #5d6b79;
+    --border: #dde4ea;
+    --red: #c62828;
+    --red-bg: #fdecea;
+    --amber: #b26a00;
+    --amber-bg: #fff4e0;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 18px 20px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  header .wrap { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 0; }
+  .brand { font-size: 1.6rem; font-weight: 700; letter-spacing: .5px; }
+  .brand span { font-weight: 400; font-size: .95rem; opacity: .85; margin-left: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+  header .page-title { font-size: .95rem; opacity: .85; }
+
+  .banner {
+    margin: 28px 0 8px;
+    background: var(--red-bg);
+    border: 1px solid #f3b8b3;
+    border-left: 6px solid var(--red);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .banner h1 { margin: 0 0 6px; font-size: 1.4rem; color: var(--red); }
+  .banner p { margin: 0; color: #5b2a27; }
+  .meta { color: var(--muted); font-size: .85rem; margin: 8px 2px 24px; }
+
+  h2 { font-size: 1.05rem; margin: 28px 0 10px; color: var(--navy); text-transform: uppercase; letter-spacing: .6px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .svc {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; gap: 12px;
+  }
+  .svc + .svc { border-top: 1px solid var(--border); }
+  .svc-name { font-weight: 600; }
+  .svc-desc { color: var(--muted); font-size: .85rem; }
+  .pill {
+    flex-shrink: 0;
+    font-size: .8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .down { color: var(--red); background: var(--red-bg); }
+  .degraded { color: var(--amber); background: var(--amber-bg); }
+  .ok { color: var(--green); background: var(--green-bg); }
+  .down::before { animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  .timeline { padding: 6px 18px; }
+  .update { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .update:last-child { border-bottom: 0; }
+  .update .time { font-size: .82rem; color: var(--muted); font-weight: 600; }
+  .update .tag { font-size: .75rem; font-weight: 700; color: var(--blue); text-transform: uppercase; margin-right: 6px; }
+  .update p { margin: 4px 0 0; }
+
+  .help { padding: 16px 18px; }
+  .help p { margin: 0 0 8px; }
+  .help p:last-child { margin: 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 32px 16px 40px; }
+
+  @media (max-width: 520px) {
+    .svc { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11181f; --card: #1a242d; --text: #e6edf3; --muted: #9aa8b5; --border: #2a3744;
+      --red-bg: #3a1c1b; --amber-bg: #3a2b10; --green-bg: #17301a;
+      --red: #ff8a80; --amber: #ffcc80; --green: #81c784;
+    }
+    .banner { border-color: #6b2f2c; }
+    .banner p { color: #f1c9c6; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">SANTÉ<span>Health System</span></div>
+    <div class="page-title">System Status</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- OVERALL BANNER: change class/text when status changes -->
+  <section class="banner" role="alert">
+    <h1>Service Outage in Progress</h1>
+    <p>Email, QuickCap, and phone systems are currently unavailable. Our team is actively working to identify and resolve the issue.</p>
+  </section>
+  <div class="meta">Last updated: <strong>Dec 1, 2026 – 12:30 PM PT</strong> &nbsp;•&nbsp; Estimated restoration: <strong>Not yet available</strong> &nbsp;•&nbsp; This page refreshes automatically every 60 seconds.</div>
+
+  <h2>Affected Systems</h2>
+  <div class="card">
+    <!-- Swap class "down" / "degraded" / "ok" and the label text per service -->
+    <div class="svc">
+      <div><div class="svc-name">Email</div><div class="svc-desc">Send and receive, webmail, Outlook</div></div>
+      <span class="pill down">Outage</span>
+    </div>
+    <div class="svc">
+      <div><div class="svc-name">QuickCap</div><div class="svc-desc">Charge capture application</div></div>
+      <span class="pill down">Outage</span>
+    </div>
+    <div class="svc">
+      <div><div class="svc-name">Phone Systems</div><div class="svc-desc">Desk phones and call routing</div></div>
+      <span class="pill down">Outage</span>
+    </div>
+  </div>
+
+  <h2>Updates</h2>
+  <div class="card timeline">
+    <!-- Add newest update at the top -->
+    <div class="update">
+      <div class="time"><span class="tag">Investigating</span>Dec 1, 2026 – 12:30 PM PT</div>
+      <p>We are aware of an outage affecting email, QuickCap, and phone systems. IT is actively investigating the cause. We do not yet have an estimated time for restoration.</p>
+    </div>
+  </div>
+
+  <h2>What You Can Do</h2>
+  <div class="card help">
+    <p><strong>Urgent clinical or patient-care needs:</strong> follow your downtime procedures and use your department's alternate communication method.</p>
+    <p><strong>Need IT?</strong> Contact the IT Help Desk in person or through your site lead while phone and email are down.</p>
+    <p>Please avoid repeated restarts or password resets; they won't resolve this issue.</p>
+  </div>
+
+</main>
+
+<footer>
+  We apologize for the inconvenience and appreciate your patience.<br>
+  Updates will be posted here as more information becomes available.<br><br>
+  &copy; Santé Health System
+</footer>
+
+</body>
+</html>
