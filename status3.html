@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>Santé Health System – System Status</title>
+<style>
+  :root {
+    --navy: #2f4b66;
+    --bg: #eef2f6;
+    --card: #fff;
+    --text: #1f2d3a;
+    --muted: #5d6b79;
+    --border: #dbe3ea;
+    --green: #2e9e4f;
+    --amber: #e8a100;
+    --red: #d32f2f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+  header { background: var(--navy); color: #fff; padding: 22px 0 18px; text-align: center; }
+  .brand { font-size: 1.7rem; font-weight: 700; letter-spacing: .5px; }
+  .brand small { display: block; font-size: .8rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+
+  /* overall status */
+  .overall { margin: 26px 0 6px; border-radius: 10px; padding: 22px; color: #fff; text-align: center; background: var(--green); }
+  .overall.maintenance { background: var(--amber); color: #2b2000; }
+  .overall.interruption { background: #bfe0f7; color: #12324a; }
+  .overall h1 { margin: 0; font-size: 1.5rem; }
+  .overall p { margin: 6px 0 0; opacity: .95; }
+  .meta { text-align: center; color: var(--muted); font-size: .85rem; margin: 8px 0 22px; }
+
+  /* legend */
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: .9rem; margin-bottom: 22px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .dot.operational { background: var(--green); }
+  .dot.maintenance { background: var(--amber); }
+  .dot.interruption { background: var(--red); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  /* service tiles */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .tile { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--green); border-radius: 8px; padding: 16px 18px; }
+  .tile.maintenance { border-top-color: var(--amber); }
+  .tile.interruption { border-top-color: #bfe0f7; }
+  .tile h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .tile .desc { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+  .tile .state { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .tile .note { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .6px; color: var(--navy); margin: 30px 0 10px; }
+  .updates { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 4px 18px; }
+  .update { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .update:last-child { border-bottom: 0; }
+  .update .time { font-size: .82rem; color: var(--muted); font-weight: 600; }
+  .update .tag { color: var(--navy); font-weight: 700; text-transform: uppercase; font-size: .75rem; margin-right: 6px; }
+  .update p { margin: 4px 0 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 30px 16px 40px; }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11181f; --card: #1a242d; --text: #e6edf3; --muted: #9aa8b5; --border: #2a3744; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">SANTÉ<small>Health System &middot; System Status</small></div>
+</header>
+
+<main class="wrap">
+
+  <section class="overall" id="overall" role="status">
+    <h1 id="overall-title"></h1>
+    <p id="overall-text"></p>
+  </section>
+  <div class="meta" id="meta"></div>
+
+  <div class="legend">
+    <span><i class="dot operational"></i> Operational</span>
+    <span><i class="dot maintenance"></i> Maintenance</span>
+    <span><i class="dot interruption"></i> Service Interruption</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <h2>Updates</h2>
+  <div class="updates" id="updates"></div>
+
+</main>
+
+<footer>
+  We apologize for the inconvenience and appreciate your patience.<br>
+  Updates will be posted here as more information becomes available.<br><br>
+  &copy; Santé Health System
+</footer>
+
+<script>
+/* ============ EDIT THIS BLOCK ONLY ============
+   status values: "operational" | "maintenance" | "interruption"
+*/
+const LAST_UPDATED = "Dec 1, 2026 – 12:30 PM PT";
+const ETA = "Not yet available";
+
+const SERVICES = [
+  { name: "Email",         desc: "Send/receive, webmail, Outlook", status: "interruption", note: "Investigating" },
+  { name: "QuickCap",      desc: "Charge capture application",     status: "interruption", note: "Investigating" },
+  { name: "Phone Systems", desc: "Desk phones and call routing",   status: "interruption", note: "Investigating" }
+];
+
+const UPDATES = [  /* newest first */
+  { time: "Dec 1, 2026 – 12:30 PM PT", tag: "Investigating",
+    text: "We are aware of an outage affecting email, QuickCap, and phone systems. IT is actively investigating. We do not yet have an estimated time for restoration." }
+];
+/* ============================================== */
+
+const LABEL = { operational: "Operational", maintenance: "Maintenance", interruption: "Service Interruption" };
+
+const rank = { operational: 0, maintenance: 1, interruption: 2 };
+const worst = SERVICES.reduce((w, s) => rank[s.status] > rank[w] ? s.status : w, "operational");
+
+const overall = document.getElementById("overall");
+overall.className = "overall " + worst;
+document.getElementById("overall-title").textContent =
+  { operational: "All Systems Operational",
+    maintenance: "Scheduled Maintenance in Progress",
+    interruption: "Service Interruption in Progress" }[worst];
+document.getElementById("overall-text").textContent =
+  { operational: "All services are running normally.",
+    maintenance: "Some services may be briefly unavailable while maintenance is performed.",
+    interruption: "Some services are currently unavailable. Our team is actively working to resolve the issue." }[worst];
+
+document.getElementById("meta").innerHTML =
+  `Last updated: <strong>${LAST_UPDATED}</strong> &nbsp;•&nbsp; Estimated restoration: <strong>${ETA}</strong> &nbsp;•&nbsp; Auto-refreshes every 60 seconds`;
+
+document.getElementById("grid").innerHTML = SERVICES.map(s => `
+  <div class="tile ${s.status}">
+    <h3>${s.name}</h3>
+    <div class="desc">${s.desc}</div>
+    <div class="state"><i class="dot ${s.status}"></i>${LABEL[s.status]}</div>
+    ${s.note ? `<div class="note">${s.note}</div>` : ""}
+  </div>`).join("");
+
+document.getElementById("updates").innerHTML = UPDATES.map(u => `
+  <div class="update">
+    <div class="time"><span class="tag">${u.tag}</span>${u.time}</div>
+    <p>${u.text}</p>
+  </div>`).join("");
+</script>
+</body>
+</html>
