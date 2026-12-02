@@ -21,9 +21,10 @@
   body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 
-  header { background: var(--navy); color: #fff; padding: 22px 0 18px; text-align: center; }
+  header { background: var(--navy); color: #fff; padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; }
   .brand { font-size: 1.7rem; font-weight: 700; letter-spacing: .5px; }
-  .brand small { display: block; font-size: .8rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+  .brand small { font-size: .95rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; opacity: .85; margin-left: 6px; }
+  .nav { font-size: 1rem; opacity: .95; }
 
   /* overall status */
   .overall { margin: 26px 0 6px; border-radius: 10px; padding: 22px; color: #fff; text-align: center; background: var(--green); }
@@ -71,7 +72,8 @@
 <body>
 
 <header>
-  <div class="brand">SANTÉ<small>Health System &middot; System Status</small></div>
+  <div class="brand">SANTÉ<small>Health System</small></div>
+  <div class="nav">System Status</div>
 </header>
 
 <main class="wrap">
